@@ -37,28 +37,8 @@ into stock · `chyba` = error.
 
 ## Your task
 
-**Part 1 — review the existing suite.** It is currently green. It should not
-be. Go through `tests/` and tell us what you find. For each problem: what it is,
-why it's a problem, and how you'd fix it. Fix the ones you have time for.
-
-**Part 2 — the tests that aren't there.** The suite does not cover everything it
-should. Write the tests you think are missing, prioritising by risk. Some of
-them will fail. That is the expected outcome — a failing test that describes
-real broken behaviour is a good deliverable, and we'd rather see three sharp
-ones than fifteen shallow ones.
-
-**Part 3 — write up what you'd tell the team.** A short note, in whatever form
-you like: which of your findings blocks a release and which doesn't, and what
-you'd change about how this suite is built if you owned it.
-
-## Ground rules
-
-- Timebox it to about three hours. Note what you'd have done with more.
-- Don't rewrite the application to make tests pass. If the app is wrong, the
-  test should fail and you should say so.
-- Use whatever you normally use. If you'd reach for a tool that isn't here,
-  say which and why.
-- Commit as you go; we're as interested in the sequence as the endpoint.
+The task is in **[TASK.md](TASK.md)**. The feature you will test is described in
+**[SPEC.md](SPEC.md)**.
 
 ## Stack notes
 
