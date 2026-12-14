@@ -18,7 +18,7 @@ test('a new flour batch can be received', async ({ page }) => {
 test('the received batch appears in the batch table', async ({ page }) => {
   await page.goto(CONSI);
 
-  await expect(page.locator('[data-testid="batch-row"]')).toHaveCount(5);
+  await expect(page.locator('[data-testid="batch-row"]')).toHaveCount(7);
   await expect(page.getByText('L2026-0901-X')).toBeVisible();
 });
 

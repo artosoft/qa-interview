@@ -49,6 +49,30 @@
       <button id="r-submit" data-testid="receipt-submit">Naskladnit</button>
     </fieldset>
 
+    <h2>Stav zásob</h2>
+    <table>
+      <thead>
+        <tr><th>SKU</th><th>Dostupné</th><th>Blokované</th><th>Jednotka</th><th>Pod limitem</th></tr>
+      </thead>
+      <tbody id="levels"></tbody>
+    </table>
+
+    <fieldset>
+      <legend>Expedice</legend>
+      <div><label for="e-item">Výrobek</label><select id="e-item" data-testid="expedition-item"></select></div>
+      <div><label for="e-qty">Množství</label><input id="e-qty" type="number" data-testid="expedition-qty" /></div>
+      <div><label for="e-cust">Odběratel</label><input id="e-cust" data-testid="expedition-customer" /></div>
+      <button id="e-submit" data-testid="expedition-submit">Expedovat</button>
+    </fieldset>
+
+    <h2>Expedice</h2>
+    <table>
+      <thead>
+        <tr><th>Číslo</th><th>Výrobek</th><th>Množství</th><th>Odběratel</th><th>Šarže</th></tr>
+      </thead>
+      <tbody id="expeditions"></tbody>
+    </table>
+
     <script>
       const params = new URLSearchParams(location.search);
       const TOKEN = params.get('token') || 'tok-consi';
@@ -118,10 +142,62 @@
           .join('');
       }
 
+      async function loadLevels() {
+        const rows = await (await api('/api/stock-levels')).json();
+        document.getElementById('levels').innerHTML = rows
+          .map(
+            (l) => `<tr data-testid="level-row" data-level-sku="${l.sku}">
+              <td>${l.sku}</td>
+              <td data-testid="level-available">${l.available}</td>
+              <td data-testid="level-blocked">${l.blocked}</td>
+              <td>${l.unit}</td>
+              <td data-testid="level-below">${l.belowThreshold ? 'ano' : 'ne'}</td>
+            </tr>`
+          )
+          .join('');
+      }
+
+      async function loadExpeditions(items) {
+        const rows = await (await api('/api/expeditions')).json();
+        const nameOf = (id) => (items.find((i) => i.id === id) || {}).name || id;
+        document.getElementById('expeditions').innerHTML = rows
+          .map(
+            (e) => `<tr data-testid="expedition-row" data-expedition="${e.id}">
+              <td>${e.id}</td>
+              <td>${nameOf(e.stockItemId)}</td>
+              <td data-testid="expedition-row-qty">${e.quantity}</td>
+              <td>${e.customerRef || '—'}</td>
+              <td data-testid="expedition-row-lots">${e.lines.map((l) => `${l.lotCode} × ${l.quantity}`).join(', ')}</td>
+            </tr>`
+          )
+          .join('');
+      }
+
       async function refresh() {
         const items = await loadItems();
-        await loadBatches(items);
+        document.getElementById('e-item').innerHTML = items
+          .filter((i) => i.kind === 'product')
+          .map((i) => `<option value="${i.id}">${i.name}</option>`)
+          .join('');
+        await Promise.all([loadBatches(items), loadLevels(), loadExpeditions(items)]);
       }
+
+      document.getElementById('e-submit').addEventListener('click', async () => {
+        const body = {
+          stockItemId: document.getElementById('e-item').value,
+          quantity: Number(document.getElementById('e-qty').value),
+          customerRef: document.getElementById('e-cust').value,
+        };
+        const res = await api('/api/expeditions', { method: 'POST', body: JSON.stringify(body) });
+        const data = await res.json();
+        if (res.ok) {
+          const lots = data.lines.map((l) => `${l.lotCode} × ${l.quantity}`).join(', ');
+          flash(`Expedice ${data.id} vytvořena: ${lots}`, true);
+        } else {
+          flash('Chyba: ' + data.error, false);
+        }
+        await refresh();
+      });
 
       document.getElementById('r-submit').addEventListener('click', async () => {
         const body = {

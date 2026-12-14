@@ -100,7 +100,7 @@ function seed() {
       tenantId: 'consi',
       stockItemId: 'si-001',
       lotCode: 'L2026-0812-A',
-      quantity: 320,
+      quantity: 190,
       expiresAt: day(120),
       receivedAt: day(-14),
     },
@@ -132,6 +132,24 @@ function seed() {
       receivedAt: day(-4),
     },
     {
+      id: 'b-005',
+      tenantId: 'consi',
+      stockItemId: 'si-003',
+      lotCode: 'L2026-0831-CH',
+      quantity: 150,
+      expiresAt: day(5),
+      receivedAt: day(-1),
+    },
+    {
+      id: 'b-006',
+      tenantId: 'consi',
+      stockItemId: 'si-001',
+      lotCode: 'L2026-0610-A',
+      quantity: 25,
+      expiresAt: day(-10), // flour past its best-before date
+      receivedAt: day(-90),
+    },
+    {
       id: 'b-101',
       tenantId: 'pekarna-novak',
       stockItemId: 'si-101',
@@ -140,11 +158,30 @@ function seed() {
       expiresAt: day(21),
       receivedAt: day(-3),
     },
+    {
+      id: 'b-102',
+      tenantId: 'pekarna-novak',
+      stockItemId: 'si-102',
+      lotCode: 'N-2026-0051',
+      quantity: 200,
+      expiresAt: day(0), // last day it may be sold
+      receivedAt: day(-1),
+    },
+    {
+      id: 'b-103',
+      tenantId: 'pekarna-novak',
+      stockItemId: 'si-102',
+      lotCode: 'N-2026-0052',
+      quantity: 300,
+      expiresAt: day(2),
+      receivedAt: day(0),
+    },
   ];
 
   const movements = [];
+  const expeditions = [];
 
-  return { stockItems, batches, movements };
+  return { stockItems, batches, movements, expeditions };
 }
 
 const REASON_CODES = [
