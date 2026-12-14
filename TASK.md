@@ -9,9 +9,8 @@ After you hand it in, we meet, and you walk us through your decisions.
 
 ## Setup
 
-**Work in a local copy.** Don't push to `artosoft/qa-interview`, don't open pull requests
-against it, and don't publish your solution anywhere (no public fork or repo): other
-candidates get the same homework.
+**Work in your own copy.** Don't push to `artosoft/qa-interview` and don't open pull
+requests against it: other candidates use the same repo.
 
 ```bash
 git clone https://github.com/artosoft/qa-interview.git my-qa-homework && cd my-qa-homework
@@ -88,8 +87,9 @@ them from memory.
   is fine; if you hit a usage limit, write down where you stopped.
 - **Commit as you go**, with small commits. We are interested in the sequence: when
   `CLAUDE.md` changed and what triggered it.
-- **Deliver** a zip of the whole repo folder, **including the hidden `.git` folder**, so we
-  can see your commits. You can leave out `node_modules/` and `test-results/`.
+- **Deliver** either a link to your own repo (e.g. on your GitHub account; public is
+  fine), or a zip of the whole repo folder, **including the hidden `.git` folder**, so we
+  can see your commits. In a zip, you can leave out `node_modules/` and `test-results/`.
 
 ## The follow-up meeting (about 60 minutes)
 
