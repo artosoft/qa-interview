@@ -89,6 +89,8 @@ them from memory.
   it. Treat that as one of your decisions and explain it.
 - **Agent:** Claude Code is what we use internally. If you prefer another agent, use it
   and name the instruction file accordingly (e.g. `AGENTS.md`), and tell us which one.
+  Use your own access to the agent: we don't provide accounts or API keys. Any plan
+  is fine; if you hit a usage limit, write down where you stopped.
 - **Commit as you go**, with small commits. We are interested in the sequence: when
   `CLAUDE.md` changed and what triggered it.
 - **Deliver** by giving us read access to your private repo (we'll tell you which GitHub
