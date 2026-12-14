@@ -23,7 +23,7 @@ Then read, in this order: [README.md](README.md) (the domain and how the sandbox
 and [SPEC.md](SPEC.md) (the feature you are testing).
 
 `tests/` holds an older suite written by someone else. It is green, but that doesn't mean
-it is good. You may use it, learn from it, or ignore it; it is not part of the task.
+it is good. Reviewing it is part of the task (see step 3).
 
 ## The task
 
@@ -64,6 +64,8 @@ at least these:
   ask the product owner, and what you assumed meanwhile.
 - **Release call:** release or not? List the findings by severity, with one line each on
   the impact for the bakery.
+- **The existing suite in `tests/`:** what is wrong with it or risky, and what you would
+  improve or do differently. You don't have to fix it.
 - **Next:** what you would do with another day.
 
 ### 4. Include your agent session
